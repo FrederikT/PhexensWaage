@@ -1,0 +1,37 @@
+# Private Quellen und daraus abgeleitete Spezifikation
+/references/
+*.[pP][dD][fF]
+/ANFORDERUNGEN.md
+/REGELN.md
+/ENTSCHEIDUNGEN.md
+
+# Private Preislisten, Regeldaten, Importe und Exporte hier ablegen
+/private/
+/data/
+*.[sS][qQ][lL][iI][tT][eE]*
+*.[dD][bB]
+*.[dD][bB]-*
+
+# Lokale Bildentwürfe. Freigegebene App-Grafiken liegen unter assets/.
+/img/
+
+# Lokale Zugangsdaten
+.env
+.env.*
+!.env.example
+key.properties
+*.[jJ][kK][sS]
+*.[kK][eE][yY][sS][tT][oO][rR][eE]
+*.[pP]12
+*.[pP][fF][xX]
+
+# Lokal erzeugte Flutter- und Android-Dateien
+.dart_tool/
+.idea/
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+.gradle/
+.kotlin/
+build/
+/android/local.properties
