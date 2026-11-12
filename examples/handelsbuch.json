@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Kupferhain · Beispielkatalog",
+  "synthetic": true,
+  "countries": [
+    {"name": "Kupferhain", "regions": [
+      {"id": "weiden", "name": "Windweiden"},
+      {"id": "kueste", "name": "Bernsteinküste"}
+    ]},
+    {"name": "Wolkenriff", "regions": [{"id": "riff", "name": "Wolkenriff"}]},
+    {"name": "Fernmoor", "regions": [{"id": "moor", "name": "Fernmoor"}]}
+  ],
+  "routes": [
+    {"from": "weiden", "to": "kueste", "legs": ["land"], "via": []},
+    {"from": "weiden", "to": "riff", "legs": ["land", "sea"], "via": ["kueste"]},
+    {"from": "kueste", "to": "riff", "legs": ["sea"], "via": []}
+  ],
+  "tradeBorders": [
+    {"from": "weiden", "to": "riff", "type": "sea"},
+    {"from": "kueste", "to": "moor", "type": "land", "closed": true}
+  ],
+  "goods": [
+    {
+      "id": "laterne", "name": "Mondglaslaterne", "aliases": ["Reiseleuchte"],
+      "category": "Reisebedarf", "unit": "Stück", "currency": "KM", "origin": "weiden",
+      "baseMinor": 1200, "landBps": 3000, "seaBps": 1000, "source": "Fiktives Kontorbuch Kupferhain, Blatt 1",
+      "localStock": {
+        "weiden": {"available": true, "source": "Fiktives Kontorbuch Kupferhain, Blatt 5"},
+        "riff": {"available": false, "source": "Fiktives Hafenregister Wolkenriff, Blatt 2"}
+      },
+      "availabilityRule": {"base": 16, "landPenalty": 2, "seaPenalty": 1, "source": "Fiktives Kontorbuch Kupferhain, Blatt 5"},
+      "qualities": [
+        {"name": "Schlicht", "factorBps": 8000},
+        {"name": "Werkstatt", "factorBps": 10000},
+        {"name": "Fein", "factorBps": 15000, "variantMinor": 2000},
+        {"name": "Zunftstück", "factorBps": 30000, "minimum": true}
+      ]
+    },
+    {
+      "id": "tee", "name": "Nebelblütentee", "aliases": ["Nebeltee"],
+      "category": "Genussmittel", "unit": "Beutel", "currency": "KM", "origin": "kueste",
+      "baseMinor": 425, "landBps": 2800, "seaBps": 1200, "source": "Fiktives Kontorbuch Kupferhain, Blatt 2",
+      "qualities": [{"name": "Werkstatt", "factorBps": 10000}, {"name": "Fein", "factorBps": 16000}]
+    },
+    {
+      "id": "salz", "name": "Sternschlicksalz", "aliases": [],
+      "category": "Alchimie", "unit": "Glas", "currency": "KM", "origin": "kueste",
+      "baseMinor": null, "landBps": 3100, "seaBps": 1700, "source": "Fiktives Kontorbuch Kupferhain, Blatt 3",
+      "qualities": [{"name": "Werkstatt", "factorBps": 10000}]
+    },
+    {
+      "id": "dolch", "name": "Dämmerdorn", "aliases": ["Reisedolch"],
+      "category": "Waffen", "unit": "Stück", "currency": "KM", "origin": "weiden",
+      "baseMinor": 2175, "landBps": 3000, "seaBps": 1000, "source": "Fiktives Kontorbuch Kupferhain, Blatt 4",
+      "qualities": [{"name": "Werkstatt", "factorBps": 10000}]
+    }
+  ]
+}

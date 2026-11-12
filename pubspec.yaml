@@ -1,0 +1,31 @@
+name: phexens_waage
+description: Lokaler Handelsrechner mit synthetischem Beispielkatalog.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  file_selector: ^1.0.3
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - examples/handelsbuch.json
+    - assets/waage.png
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: Asul
+      fonts:
+        - asset: assets/fonts/Asul-Bold.ttf
+          weight: 700
