@@ -237,7 +237,7 @@ class _TradeAppState extends State<TradeApp> {
                 ))
                   (country.name, region),
           ];
-          return AlertDialog(
+          return LedgerDialog(
             title: const Text('Markt suchen'),
             content: SizedBox(
               width: 420,
@@ -364,7 +364,7 @@ class _TradeAppState extends State<TradeApp> {
         setState(() => _previewing = true);
         final accepted = await showDialog<bool>(
           context: context,
-          builder: (context) => AlertDialog(
+          builder: (context) => LedgerDialog(
             title: const Text('Katalogvorschau'),
             content: Text(
               '${candidate.name} · Version ${candidate.version}\n'
@@ -1494,7 +1494,7 @@ class _GoodDetailsState extends State<GoodDetails> {
       final type = border.type == 'land' ? 'Landgrenze' : 'Seegrenze';
       final start = catalog.zoneName(from) ?? from;
       final end = catalog.zoneName(border.to) ?? border.to;
-      return '$type · $start → $end'
+      return '$type · $start › $end'
           '${border.closed ? ' · gesperrt' : ''}'
           ' · ${border.source ?? 'Keine Fundstelle im Katalog'}';
     }
@@ -2071,7 +2071,7 @@ class _GoodDetailsState extends State<GoodDetails> {
                   title:
                       '${plans.length > 1 ? '${catalog.zoneName(option.quote.origin!.zone)} · ' : ''}'
                       '${option.quote.land} Land / ${option.quote.sea} See'
-                      '${option.quote.route!.via.isEmpty ? '' : ' · über ${option.quote.route!.via.map(catalog.zoneName).join(' → ')}'}',
+                      '${option.quote.route!.via.isEmpty ? '' : ' · über ${option.quote.route!.via.map(catalog.zoneName).join(' › ')}'}',
                   amount: switch (option.quote.total) {
                     final price? => switch (routeDuties(
                       catalog,
@@ -2209,7 +2209,7 @@ class _GoodDetailsState extends State<GoodDetails> {
               ),
             if (measuredOffer != null)
               Text(
-                '${listedAmount(list!)} je ${good.unit} × $effect → $measuredOffer',
+                '${listedAmount(list!)} je ${good.unit} × $effect = $measuredOffer',
               ),
             if (stock != null) Text('Bestandsbeleg · ${stock.source}'),
             if (regionalOffer != null)
@@ -2254,7 +2254,7 @@ class _GoodDetailsState extends State<GoodDetails> {
               Text(
                 route.legs.isEmpty
                     ? 'Lokaler Bezug · $originName'
-                    : '${stock?.status == StockStatus.regular ? 'Route' : 'Möglicher Beschaffungsweg'} · ${[originName, ...route.via.map(catalog.zoneName), targetName].join(' → ')}',
+                    : '${stock?.status == StockStatus.regular ? 'Route' : 'Möglicher Beschaffungsweg'} · ${[originName, ...route.via.map(catalog.zoneName), targetName].join(' › ')}',
               ),
               Text(rateText('Land', quote.land, good.landRate)),
               Text(rateText('See', quote.sea, good.seaRate)),

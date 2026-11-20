@@ -879,7 +879,7 @@ void main() {
       expect(find.text('Land · 1 × 30 %'), findsOneWidget);
       expect(find.text('20 KM × (1 + 1 × 30 %) = 26 KM'), findsOneWidget);
       expect(
-        find.textContaining('Landgrenze · Windweiden → Bernsteinküste'),
+        find.textContaining('Landgrenze · Windweiden › Bernsteinküste'),
         findsOneWidget,
       );
       expect(

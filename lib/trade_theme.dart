@@ -709,6 +709,130 @@ class _DotPainter extends CustomPainter {
   bool shouldRepaint(_DotPainter old) => old.color != color;
 }
 
+/// Dialog als Kontorblatt: Pergament im hellen, Leder mit Goldlinie im
+/// dunklen Theme, jeweils mit Messingrahmen. Ersetzt AlertDialog.
+class LedgerDialog extends StatelessWidget {
+  const LedgerDialog({
+    super.key,
+    this.title,
+    this.content,
+    this.actions,
+    this.insetPadding = const EdgeInsets.symmetric(
+      horizontal: 40,
+      vertical: 24,
+    ),
+    this.scrollable = false,
+  });
+
+  final Widget? title;
+  final Widget? content;
+  final List<Widget>? actions;
+  final EdgeInsets insetPadding;
+  final bool scrollable;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = PhexTokens.of(context);
+    final dark = tokens.dark;
+    const contentPadding = EdgeInsets.fromLTRB(24, 14, 24, 8);
+    final body = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (title case final title?) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 20, 24, 6),
+            child: Semantics(
+              header: true,
+              child: DefaultTextStyle.merge(
+                style: titleStyle(context, 24),
+                child: title,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Container(
+              height: 4,
+              decoration: BoxDecoration(
+                border: Border(
+                  top: BorderSide(color: tokens.rule),
+                  bottom: BorderSide(color: tokens.softRule),
+                ),
+              ),
+            ),
+          ),
+        ],
+        if (content case final content?)
+          Flexible(
+            child: scrollable
+                ? SingleChildScrollView(padding: contentPadding, child: content)
+                : Padding(padding: contentPadding, child: content),
+          ),
+        if (actions case final actions? when actions.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),
+            child: OverflowBar(
+              alignment: MainAxisAlignment.end,
+              spacing: 8,
+              overflowSpacing: 8,
+              children: actions,
+            ),
+          ),
+      ],
+    );
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      insetPadding: insetPadding,
+      shape: const RoundedRectangleBorder(),
+      child: Semantics(
+        scopesRoute: true,
+        namesRoute: true,
+        explicitChildNodes: true,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 280, maxWidth: 640),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: dark ? const Color(0xff2a1e16) : const Color(0xfff1e0b8),
+              image: dark
+                  ? const DecorationImage(
+                      image: _leather,
+                      repeat: ImageRepeat.repeat,
+                      colorFilter: ColorFilter.mode(
+                        Color(0x9e281a10),
+                        BlendMode.darken,
+                      ),
+                    )
+                  : const DecorationImage(image: _parchment, fit: BoxFit.cover),
+              border: Border.all(color: PhexTokens.brass, width: 2),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0xb3000000),
+                  blurRadius: 24,
+                  offset: Offset(0, 8),
+                ),
+              ],
+            ),
+            child: Container(
+              margin: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: dark
+                      ? const Color(0x8cd9b36c)
+                      : const Color(0x8c4a2f18),
+                ),
+              ),
+              child: Material(type: MaterialType.transparency, child: body),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Pergamentzettel, der in beiden Themes hell bleibt.
 class PriceSlip extends StatelessWidget {
   const PriceSlip({super.key, required this.child, this.warning = false});

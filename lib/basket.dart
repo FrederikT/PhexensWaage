@@ -249,7 +249,7 @@ class _BasketPageState extends State<BasketPage> {
         builder: (context, update) {
           final quantity = int.tryParse(input);
           final valid = quantity != null && quantity > 0 && quantity <= 999999;
-          return AlertDialog(
+          return LedgerDialog(
             title: Text('Menge · ${item.name}'),
             content: TextFormField(
               initialValue: input,

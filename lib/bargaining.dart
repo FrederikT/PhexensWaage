@@ -169,7 +169,7 @@ class _BargainingDialogState extends State<BargainingDialog> {
       onChanged: (_) => setState(() {}),
     );
 
-    return AlertDialog(
+    return LedgerDialog(
       title: Text(
         widget.subject == null ? 'Feilschen' : 'Feilschen · ${widget.subject}',
       ),
@@ -287,6 +287,7 @@ class _BargainingDialogState extends State<BargainingDialog> {
                 _check = BargainingCheck.pending;
               }),
             ),
+            const SizedBox(height: 12),
             LedgerSelect<int>(
               label: _selling
                   ? 'Gelungene Gegenprobe des Abnehmers'
