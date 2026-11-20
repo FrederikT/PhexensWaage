@@ -35,3 +35,6 @@ key.properties
 .kotlin/
 build/
 /android/local.properties
+
+# Lokaler Zustand des Flutter-Werkzeugs
+.flutter_tool_state
