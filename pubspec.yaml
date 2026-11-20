@@ -1,7 +1,7 @@
 name: phexens_waage
 description: Lokaler Handelsrechner mit synthetischem Beispielkatalog.
 publish_to: none
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.10.0
@@ -22,10 +22,37 @@ flutter:
   uses-material-design: true
   assets:
     - examples/handelsbuch.json
-    - assets/waage.png
-    - assets/fonts/OFL.txt
+    - assets/pergament.jpg
+    - assets/leder.png
+    - assets/marke-fuchs.jpg
+    - assets/marke-medaillon.png
+    - assets/waage-zeichnung.jpg
+    - assets/gildensiegel.jpg
+    - assets/banner.jpg
+    - assets/alchimie-vignette.png
+    - assets/fonts/Almendra-OFL.txt
+    - assets/fonts/CrimsonPro-OFL.txt
+    - assets/fonts/UnifrakturMaguntia-OFL.txt
   fonts:
-    - family: Asul
+    - family: Almendra
       fonts:
-        - asset: assets/fonts/Asul-Bold.ttf
+        - asset: assets/fonts/Almendra-Regular.ttf
+        - asset: assets/fonts/Almendra-Italic.ttf
+          style: italic
+        - asset: assets/fonts/Almendra-Bold.ttf
           weight: 700
+    - family: Almendra SC
+      fonts:
+        - asset: assets/fonts/AlmendraSC-Regular.ttf
+    - family: Crimson Pro
+      fonts:
+        - asset: assets/fonts/CrimsonPro-Regular.ttf
+        - asset: assets/fonts/CrimsonPro-Italic.ttf
+          style: italic
+        - asset: assets/fonts/CrimsonPro-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/CrimsonPro-SemiBold.ttf
+          weight: 600
+    - family: UnifrakturMaguntia
+      fonts:
+        - asset: assets/fonts/UnifrakturMaguntia-Book.ttf

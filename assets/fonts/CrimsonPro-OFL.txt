@@ -1,5 +1,4 @@
-Copyright (c) 2011 by Mariela Monsalve (marmonsalve@gmail.com),
-with Reserved Font Name "Asul". All Rights Reserved.
+Copyright 2018 The Crimson Pro Project Authors (https://github.com/Fonthausen/CrimsonPro)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
