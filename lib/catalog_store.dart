@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
@@ -9,6 +10,12 @@ import 'catalog.dart';
 
 const demoAsset = 'examples/handelsbuch.json';
 const _maxPackageBytes = 32 * 1024 * 1024;
+
+class CatalogPackage {
+  CatalogPackage._(this.catalog, this._content);
+  final Catalog catalog;
+  final String _content;
+}
 
 class CatalogStore {
   CatalogStore(this.directory);
@@ -34,15 +41,38 @@ class CatalogStore {
       : null;
 
   Future<Catalog> import(XFile file) async {
+    final package = await prepare(file);
+    return activate(package);
+  }
+
+  Future<CatalogPackage> prepare(XFile file) async {
     final content = await _read(file);
-    final catalog = Catalog.parse(content);
-    await _replace(_active, content);
-    return catalog;
+    return CatalogPackage._(Catalog.parse(content), content);
+  }
+
+  Future<Catalog> activate(CatalogPackage package) async {
+    await _replace(_active, package._content);
+    return package.catalog;
   }
 
   Future<void> useDemo() async {
     if (await _active.exists()) await _active.delete();
   }
+
+  Future<Map<String, dynamic>> localState(String file) async {
+    try {
+      final data = jsonDecode(await _file(file).readAsString());
+      if (data is Map<String, dynamic>) return data;
+    } on FormatException {
+      // Start with empty local state if an older file cannot be read.
+    } on IOException {
+      // First launch or unavailable local state.
+    }
+    return {};
+  }
+
+  Future<void> saveLocalState(String file, Map<String, dynamic> state) =>
+      _replace(_file(file), jsonEncode(state));
 
   Future<
     ({bool dark, String? country, String? region, List<String> recentCountries})
@@ -92,14 +122,18 @@ class CatalogStore {
   );
 
   Future<String> _read(XFile file) async {
-    final bytes = <int>[];
+    final bytes = BytesBuilder(copy: false);
     await for (final chunk in file.openRead()) {
       if (bytes.length + chunk.length > _maxPackageBytes) {
         throw const FormatException('Das Paket überschreitet 32 MB.');
       }
-      bytes.addAll(chunk);
+      bytes.add(chunk);
     }
-    return utf8.decode(bytes);
+    try {
+      return utf8.decode(bytes.takeBytes());
+    } on FormatException {
+      throw const FormatException('Das Katalogpaket enthält ungültiges UTF-8.');
+    }
   }
 
   Future<void> _replace(File target, String content) async {
