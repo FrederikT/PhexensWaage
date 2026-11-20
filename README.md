@@ -55,6 +55,11 @@ Optionale `tradeDuties` führen `label` und `source` sowie entweder einen Betrag
 
 Für die Signatur eines Android-Releases verwendet Gradle die lokale Datei `android/key.properties` mit `storeFile`, `storePassword`, `keyAlias` und `keyPassword`. Der Pfad zum Schlüssel ist absolut oder relativ zu `android/`. Die Konfiguration und der Keystore gehören in die lokale Entwicklungsumgebung.
 
+Release in zwei Schritten (PowerShell im Projektordner):
+
+1. Einmalig `.\tool\android-release-schluessel.ps1` ausführen. Das Skript fragt ein Passwort ab, legt den Keystore unter `%USERPROFILE%\.phexenswaage` außerhalb des Repositorys an und schreibt `android/key.properties`. Keystore und Passwort sichern; alle Updates brauchen denselben Schlüssel.
+2. `.\tool\release-bauen.ps1` prüft Lockfile, Analyse und Tests, baut Windows und Android, prüft die APK-Signatur und legt `PhexensWaage-<Version>-windows.zip` und `PhexensWaage-<Version>-android.apk` in `build/release` ab. Mit `-NurWindows` entfällt der Android-Teil.
+
 Für Waren mit strittigen Quellenpreisen kann `preferredPrice: true` einen ausdrücklich entschiedenen Listenpreis freigeben. Dazu müssen `disputed: true`, eine `decisionId`, ein `listPrice` und mindestens zwei abweichende `sourcePrices` vorliegen. Der Listenbetrag muss unter den Quellenbeträgen belegt sein. Die Quellenabweichung bleibt sichtbar; ohne Präferenz blockiert sie weiterhin eine feste Rechnung. Ältere Pakete verwenden standardmäßig `preferredPrice: false`.
 
 Lokaler Arbeitsstand und Abnahmekriterien stehen im privaten [Arbeitsnachweis](data/ARBEITSNACHWEIS_0_12_0.md) und [Entwicklungsauftrag](data/ENTWICKLUNG_RESTAUFTRAG.md).
