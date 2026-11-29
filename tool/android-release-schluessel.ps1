@@ -11,7 +11,7 @@ mit demselben Schlüssel signiert werden.
 #>
 [CmdletBinding()]
 param(
-    [string]$Java = 'G:\CodingProjects\.toolchains\temurin-21\jdk-21.0.13+9',
+    [string]$Java,
     [string]$KeystoreDir = (Join-Path $env:USERPROFILE '.phexenswaage'),
     [string]$Alias = 'upload'
 )
@@ -20,7 +20,8 @@ $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $PSScriptRoot
 $properties = Join-Path $project 'android\key.properties'
 $keystore = Join-Path $KeystoreDir 'phexens-waage-upload.p12'
-$keytool = Join-Path $Java 'bin\keytool.exe'
+. (Join-Path $PSScriptRoot 'werkzeuge.ps1')
+$keytool = Join-Path (Find-Java $Java) 'bin\keytool.exe'
 
 if (Test-Path -LiteralPath $properties) {
     throw 'android\key.properties existiert bereits. Vorhandenen Schlüssel weiterverwenden.'

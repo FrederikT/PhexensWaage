@@ -38,3 +38,6 @@ build/
 
 # Lokaler Zustand des Flutter-Werkzeugs
 .flutter_tool_state
+
+# Lokale Werkzeugpfade für die Release-Skripte
+/tool/werkzeuge.lokal.ps1

@@ -4,7 +4,7 @@ Deutschsprachiger Flutter-Handelsrechner für Windows und Android. Die App arbei
 
 Das Kontorbuch-Layout kombiniert Pergamentseiten, einen dunklen Ledereinband und die Buchschriften Almendra und Crimson Pro. Die Preisspalte zeigt für die Standardausführung den verfügbaren Preis oder Richtwert samt Bezugsstatus. In den Warendetails stehen unter **Rechenweg** die Formeln mit den eingesetzten Zahlen, Quellen und einzelnen Land- und Seeübergängen. Bei einer gesperrten Verbindung zeigt die Ansicht belegte Sperrübergänge.
 
-Dokumentationsstand 20. November 2026. Die lokale [Restaufgabenliste](data/RESTAUFGABEN.md) führt Quellen-, Entwicklungs- und Abnahmearbeit. Der [Umsetzungsbericht](data/UMSETZUNGSPRUEFUNG.md) dokumentiert vorhandene Funktionen und bisherige Prüfnachweise. Der [Fragenkatalog](data/ABSCHLUSSFRAGEN.md) benennt zusätzlichen Nutzerinput. Diese Dateien liegen im privaten Arbeitsverzeichnis.
+Das Repository enthält nur die App und zwei frei erfundene Beispielkataloge. Ein Katalog mit Preisen aus DSA-Publikationen ist nicht Teil des Repositorys und wird nicht veröffentlicht; siehe [Rechtliches](#rechtliches).
 
 ## Starten und prüfen
 
@@ -60,10 +60,19 @@ Release in zwei Schritten (PowerShell im Projektordner):
 1. Einmalig `.\tool\android-release-schluessel.ps1` ausführen. Das Skript fragt ein Passwort ab, legt den Keystore unter `%USERPROFILE%\.phexenswaage` außerhalb des Repositorys an und schreibt `android/key.properties`. Keystore und Passwort sichern; alle Updates brauchen denselben Schlüssel.
 2. `.\tool\release-bauen.ps1` prüft Lockfile, Analyse und Tests, baut Windows und Android, prüft die APK-Signatur und legt `PhexensWaage-<Version>-windows.zip` und `PhexensWaage-<Version>-android.apk` in `build/release` ab. Mit `-NurWindows` entfällt der Android-Teil.
 
+Die Skripte suchen Flutter über `FLUTTER_ROOT` oder den `PATH`, das JDK über `JAVA_HOME` oder das JDK von Android Studio und das Android-SDK über `ANDROID_HOME` oder `%LOCALAPPDATA%\Android\Sdk`. Abweichende Pfade lassen sich als Parameter übergeben oder in der von Git ignorierten Datei `tool/werkzeuge.lokal.ps1` als Umgebungsvariablen setzen, zum Beispiel `$env:FLUTTER_ROOT = 'D:\flutter'`.
+
 Für Waren mit strittigen Quellenpreisen kann `preferredPrice: true` einen ausdrücklich entschiedenen Listenpreis freigeben. Dazu müssen `disputed: true`, eine `decisionId`, ein `listPrice` und mindestens zwei abweichende `sourcePrices` vorliegen. Der Listenbetrag muss unter den Quellenbeträgen belegt sein. Die Quellenabweichung bleibt sichtbar; ohne Präferenz blockiert sie weiterhin eine feste Rechnung. Ältere Pakete verwenden standardmäßig `preferredPrice: false`.
 
-Lokaler Arbeitsstand und Abnahmekriterien stehen im privaten [Arbeitsnachweis](data/ARBEITSNACHWEIS_0_12_0.md) und [Entwicklungsauftrag](data/ENTWICKLUNG_RESTAUFTRAG.md).
 
 Für belegte Waffen aktiviert `weaponKind` die separate WdS-Fertigungswahl. Unterstützte Werte sind `blade`, `restrictedBlade`, `melee`, `restrictedMelee`, `bow`, `crossbow`, `throwing` und `throwingKnife`. Die eingeschränkten Typen erlauben keine persönliche Nahkampfwaffe; Wurfmesser erlauben keine persönliche FK-Anpassung. Metallkombinationen werden nur für belegte Metallklingen angeboten. Ohne das optionale Feld bleibt die gewöhnliche Qualitätswahl erhalten. Verbesserungen, Material und Technik verwenden die additive Preisregel aus WdS S. 185–189; Faktoren unter 1 werden multipliziert. Der Rechenweg zeigt die eingesetzten Faktoren und Beträge. Sonderanfertigungen bleiben mit ihrer Auswahl im Warenkorb gespeichert und werden beim Marktwechsel neu berechnet; der Handwerkerbezug bleibt ausdrücklich zu klären.
 
 Schmale Preiszeilen und große Schrift verwenden die volle Zeilenbreite für Betrag und Währungsname. Native Prüfung auf Android mit 360 dp und Schriftfaktor 1,6 in beiden Themes am 20.11.2026.
+
+## Rechtliches
+
+Phexens Waage ist ein inoffizielles, nicht kommerzielles Fanprojekt. Es ist kein Produkt der Ulisses Spiele GmbH und wird von ihr weder geprüft noch unterstützt. Die App enthält keine Grafiken, Logos oder Texte aus offiziellen Publikationen. Regelverweise nennen Band und Seite; Regeln sind in eigenen Worten zusammengefasst.
+
+DAS SCHWARZE AUGE, AVENTURIEN, DERE, MYRANOR, THARUN, UTHURIA, RIESLAND und THE DARK EYE sind eingetragene Marken der Ulisses Spiele GmbH, Waldems. Die Nutzung richtet sich nach der [Fan-Richtlinie von Ulisses Spiele](https://ulisses-spiele.de/fan-richtlinie/).
+
+Der Programmcode und die eigenen Grafiken stehen unter der [PolyForm Noncommercial License 1.0.0](LICENSE.md). Nutzung, Änderung und Weitergabe sind für nicht kommerzielle Zwecke erlaubt. Schriften und Herkunft der Grafiken stehen in [NOTICE.md](NOTICE.md).

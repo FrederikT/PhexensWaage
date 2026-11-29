@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "de.phexenswaage" "\0"
-            VALUE "FileDescription", "phexens_waage" "\0"
+            VALUE "CompanyName", "Phexens Waage" "\0"
+            VALUE "FileDescription", "Phexens Waage" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "phexens_waage" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 de.phexenswaage. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Frederik Thuß. PolyForm Noncommercial 1.0.0." "\0"
             VALUE "OriginalFilename", "phexens_waage.exe" "\0"
-            VALUE "ProductName", "phexens_waage" "\0"
+            VALUE "ProductName", "Phexens Waage" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
