@@ -36,18 +36,21 @@ Am Spieltisch kommt die Frage nach Preisen ständig: Die Gruppe will einkaufen, 
 
 <table>
   <tr>
-    <td width="25%"><img src="docs/bilder/handy-liste.jpg" alt="Warenverzeichnis auf dem Handy"></td>
-    <td width="25%"><img src="docs/bilder/handy-ware-dunkel.jpg" alt="Warenkarte auf dem Handy im dunklen Theme"></td>
-    <td width="25%"><img src="docs/bilder/handy-rechenweg.jpg" alt="Rechenweg mit Formeln und Belegen"></td>
-    <td width="25%"><img src="docs/bilder/feilschen.jpg" alt="Feilschen-Dialog"></td>
+    <td width="33%"><img src="docs/bilder/handy-liste.jpg" alt="Warenverzeichnis auf dem Handy"></td>
+    <td width="33%"><img src="docs/bilder/handy-ware-dunkel.jpg" alt="Warenkarte auf dem Handy im dunklen Theme"></td>
+    <td width="33%"><img src="docs/bilder/handy-rechenweg.jpg" alt="Rechenweg mit Formeln und Belegen"></td>
   </tr>
   <tr>
     <td align="center"><em>Android: Warenliste</em></td>
     <td align="center"><em>Warenkarte mit Preissiegel</em></td>
     <td align="center"><em>Rechenweg mit Fundstellen</em></td>
-    <td align="center"><em>Feilschen nach Regelwerk</em></td>
   </tr>
 </table>
+
+<p align="center">
+  <img src="docs/bilder/feilschen.jpg" alt="Feilschen-Dialog im hellen Theme" width="720"><br>
+  <em>Feilschen nach Regelwerk: Erschwernis, Gegenprobe, Begutachtung und Ergebnis der Probe</em>
+</p>
 
 Alle Bilder zeigen den mitgelieferten, frei erfundenen Beispielkatalog.
 
