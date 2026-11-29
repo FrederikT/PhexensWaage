@@ -37,6 +37,8 @@ dart run tool/katalog_pruefen.dart mein-katalog.json
 
 eine Datei mit denselben Regeln wie die App und nennt Fehler und Lücken. Ein Katalog aus eigenen DSA-Büchern ist nur für den privaten Gebrauch bestimmt und darf nicht veröffentlicht werden.
 
+Welche DSA-4.1-Regelwerke für einen vollständigen Katalog nötig sind, was aus welchem Band stammt und wie eine KI daraus in Etappen die Katalogdateien erstellt, beschreibt [docs/QUELLEN.md](docs/QUELLEN.md). Die Bände sind als PDF über die offiziellen Vertriebswege von Ulisses Spiele erhältlich.
+
 ## Paketformat im Entwicklungsstand
 
 Die folgenden Absätze fassen das Format knapp zusammen; maßgeblich ist [docs/KATALOGFORMAT.md](docs/KATALOGFORMAT.md).

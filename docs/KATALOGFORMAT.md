@@ -427,7 +427,7 @@ Ohne berechenbaren Ursprungspreis zeigt die App den Listenpreis, ein bedingtes H
 
 ## Einen Katalog mit einer KI erstellen
 
-Ein großer Katalog entsteht am besten schrittweise. Bewährt hat sich diese Reihenfolge:
+Welche Regelwerke du brauchst und was aus welchem Band stammt, steht in [QUELLEN.md](QUELLEN.md). Ein großer Katalog entsteht am besten schrittweise. Bewährt hat sich diese Reihenfolge:
 
 1. **Grundlage festlegen:** Welche Bücher, welches Spieljahr, welche Katalogwährung. Diese Angaben gehören in `name` und die `period`-Felder.
 2. **Geografie zuerst:** Länder, Märkte und Handelszonen, dann `tradeBorders` mit Land- und Seegrenzen. Ohne Zonen und Grenzen gibt es keine Wegberechnung.
