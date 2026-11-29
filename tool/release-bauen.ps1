@@ -12,15 +12,17 @@ tool\android-release-schluessel.ps1 an.
 #>
 [CmdletBinding()]
 param(
-    [string]$Flutter = 'G:\CodingProjects\.toolchains\flutter-3.47.9\bin\flutter.bat',
-    [string]$Java = 'G:\CodingProjects\.toolchains\temurin-21\jdk-21.0.13+9',
-    [string]$AndroidSdk = (Join-Path $env:LOCALAPPDATA 'Temp\phex-android-sdk'),
+    [string]$Flutter,
+    [string]$Java,
+    [string]$AndroidSdk,
     [switch]$NurWindows
 )
 
 $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $PSScriptRoot
 Set-Location $project
+. (Join-Path $PSScriptRoot 'werkzeuge.ps1')
+$Flutter = Find-Flutter $Flutter
 
 function Invoke-Step([string]$Name, [string[]]$Arguments) {
     Write-Host "== $Name"
@@ -28,7 +30,6 @@ function Invoke-Step([string]$Name, [string[]]$Arguments) {
     if ($LASTEXITCODE -ne 0) { throw "$Name ist mit Exitcode $LASTEXITCODE fehlgeschlagen." }
 }
 
-if (!(Test-Path -LiteralPath $Flutter)) { throw "Flutter nicht gefunden: $Flutter" }
 if (!$NurWindows -and !(Test-Path -LiteralPath 'android\key.properties')) {
     throw 'android\key.properties fehlt. Zuerst .\tool\android-release-schluessel.ps1 ausführen oder -NurWindows angeben.'
 }
@@ -46,9 +47,8 @@ Compress-Archive -Path 'build\windows\x64\runner\Release\*' -DestinationPath $wi
 Write-Host "Windows: $windowsZip"
 if ($NurWindows) { return }
 
-if (!(Test-Path -LiteralPath (Join-Path $AndroidSdk 'platforms'))) {
-    throw "Android-SDK nicht gefunden: $AndroidSdk. Mit -AndroidSdk angeben."
-}
+$Java = Find-Java $Java
+$AndroidSdk = Find-AndroidSdk $AndroidSdk
 $env:JAVA_HOME = $Java
 $env:ANDROID_HOME = $AndroidSdk
 Invoke-Step 'Android-Release' @('build', 'apk', '--release')
