@@ -27,7 +27,19 @@ Unter Windows benötigt Flutter Visual Studio mit der Workload „Desktopentwick
 6. Mit dem Sonne-Mond-Schalter in der Titelleiste zwischen **Aventurischem Handelsbuch** und **Münzmeistergilde** wechseln. Die Auswahl bleibt beim nächsten Start erhalten.
 7. Eine Ware zum **Warenkorb** hinzufügen und die Region wechseln. Der Warenkorb behält Menge und Ausführung. Preise werden für die neue Region neu berechnet. Dort fehlende Ware bleibt ausgegraut im Korb.
 
+## Eigener Katalog
+
+Die vollständige Beschreibung aller Felder, die Rechenregeln, die Fehlermeldungen und eine Anleitung zum Erstellen mit einer KI stehen in [docs/KATALOGFORMAT.md](docs/KATALOGFORMAT.md). Als Ausgangspunkt dient der frei erfundene Musterkatalog [examples/katalogvorlage.json](examples/katalogvorlage.json), der alle Funktionen verwendet. Vor dem Import prüft
+
+```
+dart run tool/katalog_pruefen.dart mein-katalog.json
+```
+
+eine Datei mit denselben Regeln wie die App und nennt Fehler und Lücken. Ein Katalog aus eigenen DSA-Büchern ist nur für den privaten Gebrauch bestimmt und darf nicht veröffentlicht werden.
+
 ## Paketformat im Entwicklungsstand
+
+Die folgenden Absätze fassen das Format knapp zusammen; maßgeblich ist [docs/KATALOGFORMAT.md](docs/KATALOGFORMAT.md).
 
 Regionale Warenbelege können mit `localStock` als `distributed` (regionale Verbreitung) oder `production` (Herstellung oder Ausfuhr) erfasst werden. Bei `distributed` kennzeichnet `marketOffer: true` ein Marktangebot mit offenem Einzelbestand. Ältere Builds zeigen es als regionale Verbreitung. Der aktuelle Importer liest auch den kurzzeitig in Katalog 0.10.0 verwendeten Status `market`. Ein Eintrag in `origins` kann einen Bezug ohne bekannten Preis belegen. `listDivisor` aktiviert am jeweiligen Ursprung eine getrennte Routenschätzung aus dem Listenpreis. Er darf nur verwendet werden, wenn die Quelle die Ableitung für diese Ware trägt. Der errechnete Richtwert bleibt ein unverbindliches Szenario.
 

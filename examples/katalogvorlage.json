@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "name": "Vorlage · Fiktiver Musterkatalog",
+  "version": "1.0.0",
+  "synthetic": true,
+  "countries": [
+    {
+      "name": "Nordmark",
+      "regions": [
+        {
+          "id": "eschenhain",
+          "name": "Eschenhain",
+          "zone": "nord",
+          "period": "Stand Jahr 100",
+          "marketStatus": "Großer Wochenmarkt",
+          "duties": "Torgeld am Stadttor",
+          "source": "Musterquelle, S. 1"
+        },
+        { "id": "birkenfurt", "name": "Birkenfurt", "zone": "nord" }
+      ]
+    },
+    {
+      "name": "Küstenland",
+      "regions": [
+        {
+          "id": "salzhafen",
+          "name": "Salzhafen",
+          "zone": "kueste",
+          "currency": {
+            "source": "Musterquelle, S. 2",
+            "coins": [
+              { "name": "Möwentaler", "silverHundredths": 120 },
+              { "name": "Muschelgroschen", "silverHundredths": 12 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hochland",
+      "regions": [{ "id": "felsgrat", "name": "Felsgrat", "zone": "hoch" }]
+    }
+  ],
+  "marketCurrencies": {
+    "nord": {
+      "source": "Musterquelle, S. 2",
+      "coins": [
+        { "name": "Silbertaler", "silverHundredths": 100 },
+        { "name": "Kupferling", "silverHundredths": 1 }
+      ]
+    }
+  },
+  "routes": [
+    {
+      "from": "nord",
+      "to": "hoch",
+      "via": ["kueste"],
+      "legs": ["sea", "land"],
+      "source": "Musterquelle, S. 3"
+    }
+  ],
+  "tradeBorders": [
+    { "from": "nord", "to": "kueste", "type": "sea", "source": "Musterquelle, S. 3" },
+    { "from": "kueste", "to": "hoch", "type": "land", "source": "Musterquelle, S. 3" },
+    { "from": "nord", "to": "hoch", "type": "land", "closed": true, "source": "Musterquelle, S. 4" }
+  ],
+  "dangerRule": {
+    "source": "Musterquelle, S. 5",
+    "stars": { "hoch": { "allYear": 1, "winter": 2 } }
+  },
+  "tradeDuties": [
+    {
+      "label": "Hafenzoll",
+      "source": "Musterquelle, S. 6",
+      "currency": "S",
+      "amountMinor": 50,
+      "from": "nord",
+      "to": "kueste",
+      "type": "sea"
+    },
+    {
+      "label": "Marktabgabe",
+      "source": "Musterquelle, S. 6",
+      "market": "eschenhain",
+      "minimumBps": 200,
+      "maximumBps": 500
+    }
+  ],
+  "pricePages": [
+    {
+      "source": "Musterquelle",
+      "page": 7,
+      "lines": ["Hanfseil, 10 Schritt ...... 2 S", "Laterne .................. 5 S"]
+    }
+  ],
+  "goods": [
+    {
+      "id": "seil",
+      "name": "Hanfseil",
+      "aliases": ["Tau"],
+      "category": "Reisebedarf",
+      "section": "Ausrüstung",
+      "unit": "10 Schritt",
+      "currency": "S",
+      "origin": "nord",
+      "baseMinor": 200,
+      "landBps": 2000,
+      "seaBps": 1000,
+      "source": "Musterquelle, S. 7",
+      "qualities": [
+        { "name": "Einfach", "factorBps": 8000 },
+        { "name": "Standard", "factorBps": 10000 },
+        { "name": "Meisterlich", "factorBps": 30000, "minimum": true }
+      ],
+      "localStock": {
+        "eschenhain": { "status": "regular", "source": "Musterquelle, S. 8" },
+        "hoch": { "status": "rare", "source": "Musterquelle, S. 8" }
+      },
+      "availabilityRule": {
+        "base": 16,
+        "landPenalty": 2,
+        "seaPenalty": 1,
+        "source": "Musterquelle, S. 9"
+      }
+    },
+    {
+      "id": "laterne",
+      "name": "Laterne",
+      "aliases": [],
+      "category": "Reisebedarf",
+      "unit": "Stück",
+      "currency": "S",
+      "origin": "nord",
+      "baseMinor": 500,
+      "landBps": 3000,
+      "seaBps": 1000,
+      "source": "Musterquelle, S. 7",
+      "origins": [
+        {
+          "zone": "kueste",
+          "baseMinor": 600,
+          "variantMinorByQuality": { "Fein": 1000 },
+          "source": "Musterquelle, S. 10"
+        }
+      ],
+      "qualities": [
+        { "name": "Standard", "factorBps": 10000 },
+        { "name": "Fein", "factorBps": 15000, "variantMinor": 900 }
+      ]
+    },
+    {
+      "id": "mantel",
+      "name": "Reisemantel",
+      "aliases": ["Umhang"],
+      "category": "Kleidung",
+      "unit": "Stück",
+      "currency": "S",
+      "origin": "nord",
+      "baseMinor": 1500,
+      "landBps": 2000,
+      "seaBps": 1500,
+      "source": "Musterquelle, S. 11",
+      "qualities": [
+        { "name": "Wolle ohne Futter", "factorBps": 10000, "attributes": { "Stoff": "Wolle", "Futter": "ohne" } },
+        { "name": "Wolle mit Futter", "factorBps": 14000, "attributes": { "Stoff": "Wolle", "Futter": "Pelz" } },
+        {
+          "name": "Leinen ohne Futter",
+          "factorBps": 8000,
+          "attributes": { "Stoff": "Leinen", "Futter": "ohne" },
+          "source": "Musterquelle, S. 12"
+        }
+      ]
+    },
+    {
+      "id": "tinte",
+      "name": "Schreibtinte",
+      "aliases": [],
+      "category": "Schreibbedarf",
+      "unit": "Fläschchen",
+      "currency": "S",
+      "listPrice": {
+        "amountMinor": 300,
+        "maximumMinor": 450,
+        "basis": "Eschenhain, Händlerpreis",
+        "appliesQuality": true
+      },
+      "source": "Musterquelle, S. 13",
+      "qualities": [
+        { "name": "Standard", "factorBps": 10000 },
+        { "name": "Gallustinte", "factorBps": 20000 }
+      ]
+    },
+    {
+      "id": "kerze",
+      "name": "Wachskerze",
+      "aliases": [],
+      "category": "Haushalt",
+      "unit": "Stück",
+      "currency": "S",
+      "listPrice": { "amountMinor": 40, "basis": "Allgemeiner Listenpreis" },
+      "source": "Musterquelle, S. 13",
+      "qualities": [{ "name": "Standard", "factorBps": 10000 }],
+      "localStock": {
+        "salzhafen": {
+          "status": "rare",
+          "priceFactorBps": 15000,
+          "source": "Musterquelle, S. 14"
+        }
+      }
+    },
+    {
+      "id": "heiltrank",
+      "name": "Heiltrank",
+      "aliases": [],
+      "category": "Arznei",
+      "unit": "Fläschchen",
+      "currency": "S",
+      "purchaseNote": "Die Wirkung wird beim Kauf mit dem Händler festgelegt.",
+      "listPrice": { "amountMinor": 250, "basis": "Je Punkt Wirkung", "minimum": true },
+      "offerMeasure": { "label": "Wirkungspunkte", "purchaseUnit": "Fläschchen" },
+      "source": "Musterquelle, S. 15",
+      "qualities": [{ "name": "Standard", "factorBps": 10000 }]
+    },
+    {
+      "id": "salz",
+      "name": "Speisesalz",
+      "aliases": [],
+      "category": "Lebensmittel",
+      "unit": "Sack",
+      "currency": "S",
+      "listPrice": { "amountMinor": 300, "basis": "Salzhafen, Großhandel" },
+      "sourcePrices": [
+        { "amountMinor": 300, "source": "Musterquelle, S. 16", "basis": "Salzhafen, Großhandel" },
+        { "amountMinor": 500, "source": "Zweite Musterquelle, S. 4", "basis": "Binnenland, Einzelhandel" }
+      ],
+      "disputed": true,
+      "preferredPrice": true,
+      "decisionId": "E-1",
+      "source": "Musterquelle, S. 16",
+      "qualities": [{ "name": "Standard", "factorBps": 10000 }]
+    },
+    {
+      "id": "krone",
+      "name": "Fürstenkrone",
+      "aliases": [],
+      "category": "Kleinodien",
+      "unit": "Stück",
+      "currency": "S",
+      "notForSale": true,
+      "source": "Musterquelle, S. 17",
+      "qualities": [{ "name": "Standard", "factorBps": 10000 }]
+    },
+    {
+      "id": "kurzschwert",
+      "name": "Kurzschwert",
+      "aliases": [],
+      "category": "Waffen",
+      "unit": "Stück",
+      "currency": "S",
+      "origin": "nord",
+      "baseMinor": 3000,
+      "landBps": 2500,
+      "seaBps": 1500,
+      "weaponKind": "blade",
+      "source": "Musterquelle, S. 18",
+      "qualities": [{ "name": "Standard", "factorBps": 10000 }]
+    }
+  ]
+}
