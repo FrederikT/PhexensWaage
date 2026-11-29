@@ -950,19 +950,39 @@ void main() {
       await tester.pumpAndSettle();
       await tester.runAsync(() async {
         await select('Land', 'Glutbucht');
+        // Einstellungen und Warenkorb werden nacheinander mit flush
+        // geschrieben; auf langsamen CI-Rechnern dauert das deutlich
+        // länger als lokal. Bis zu zehn Sekunden auf beide warten.
         for (
           var attempt = 0;
-          attempt < 100 && (await store.settings()).region != 'bucht';
+          attempt < 1000 &&
+              ((await store.settings()).region != 'bucht' ||
+                  (await store.localState('shopping.json')).values.every(
+                    (entry) =>
+                        entry is! Map || entry['basketMarket'] != 'bucht',
+                  ));
           attempt++
         ) {
           await Future<void>.delayed(const Duration(milliseconds: 10));
           await tester.pump();
         }
+        expect((await store.settings()).country, 'Glutbucht');
         expect((await store.settings()).region, 'bucht');
       });
 
       await tester.pumpWidget(const SizedBox.shrink());
       await start();
+      await tester.runAsync(() async {
+        for (
+          var attempt = 0;
+          attempt < 1000 && find.text('Glutbucht').evaluate().length < 2;
+          attempt++
+        ) {
+          await Future<void>.delayed(const Duration(milliseconds: 10));
+          await tester.pump();
+        }
+      });
+      await tester.pumpAndSettle();
       expect(find.textContaining('DEMO · Nebelfurt'), findsOneWidget);
       expect(find.text('Glutbucht'), findsNWidgets(2));
       await tester.tap(find.text('Glutfaserseil'));
