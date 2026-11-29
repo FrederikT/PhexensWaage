@@ -1,6 +1,6 @@
 # Phexens Waage · Designstand und weitere Ideen
 
-Stand 19. November 2026. Helles Handelsbuch, dunkle Münzmeistergilde, Buchlayout mit Warenliste und Details auf Windows sowie eigene Detailseite auf Android sind vorhanden. Gemeinsame Buchschriften, Theme-Ressourcen und Bildmarke werden verwendet. Die aktuelle Geräteabnahme steht in [REST-14 der Restaufgabenliste](data/RESTAUFGABEN.md).
+Stand 19. November 2026. Helles Handelsbuch, dunkle Münzmeistergilde, Buchlayout mit Warenliste und Details auf Windows sowie eigene Detailseite auf Android sind vorhanden. Gemeinsame Buchschriften, Theme-Ressourcen und Bildmarke werden verwendet. Beide Themes sind auf Windows und Android geprüft.
 
 ## Gestaltungsrichtungen und Umsetzungsbezug
 
@@ -21,4 +21,3 @@ Die folgenden Vorschläge haben keine Freigabe als zusätzliche Abschlussanforde
 - **Vorschlag · Werkstattaufträge.** Reparatur oder Maßarbeit als Auftrag mit Anzahlung, Abholtermin und SL-Notiz führen. Preisregeln greifen, sobald sie für die jeweilige Ware belegt sind.
 - **Vorschlag · Marktansicht für die Spielleitung.** Einen Markt mit Händlern, bestätigtem Tagesbestand und eigenen Angeboten vorbereiten. Beim Wechsel zwischen Spieler- und SL-Ansicht bleiben private Notizen verborgen.
 
-Aktualisierung 19.11.2026: [Arbeitsnachweis 0.12.0](data/ARBEITSNACHWEIS_0_12_0.md) mit neuen Daten-/Programmkorrekturen und 25 bestandenen Flutter-Tests. Verbleibende Softwarearbeit hat einen [konkreten Entwicklungsauftrag](data/ENTWICKLUNG_RESTAUFTRAG.md).

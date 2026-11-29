@@ -1,6 +1,6 @@
 # Phexens Waage – Farb- und UI-Designkonzept
 
-Stand 19. November 2026. Die grundlegenden Themes und das Kontorbuch-Layout sind implementiert. Dieses Dokument beschreibt die Gestaltungsvorgaben. Die aktuelle visuelle Abnahme steht unter [REST-14](data/RESTAUFGABEN.md), zusätzliche Vorschläge im [Design-Review](DESIGN-REVIEW.md).
+Stand 19. November 2026. Die grundlegenden Themes und das Kontorbuch-Layout sind implementiert. Dieses Dokument beschreibt die Gestaltungsvorgaben. Zusätzliche Vorschläge stehen im [Design-Review](DESIGN-REVIEW.md).
 
 
 **Zweck:** Designvorgaben für die Umsetzung der Benutzeroberfläche von *Phexens Waage*, einem Handelstool für Das Schwarze Auge (DSA).
@@ -272,4 +272,3 @@ Im Zweifel sollte das Icon **klar verständlich** sein, auch wenn dafür eine we
 - **Technikprinzip:** Semantische, wiederverwendbare Theme-Ressourcen mit ausreichend Kontrast, ohne unnötige Funktionsänderungen.
 - **Wichtig:** Abschnitt 6 ist **nur eine Ideensammlung** und soll **nicht eigenständig implementiert** werden.
 
-Aktualisierung 19.11.2026: [Arbeitsnachweis 0.12.0](data/ARBEITSNACHWEIS_0_12_0.md) mit neuen Daten-/Programmkorrekturen und 25 bestandenen Flutter-Tests. Verbleibende Softwarearbeit hat einen [konkreten Entwicklungsauftrag](data/ENTWICKLUNG_RESTAUFTRAG.md).
