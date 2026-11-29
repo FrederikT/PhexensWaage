@@ -127,9 +127,7 @@ void main() {
     await _shot(tester, 'feilschen');
   });
 
-  testWidgets('Desktop dunkel mit Rechenweg', skip: !_enabled, (
-    tester,
-  ) async {
+  testWidgets('Desktop dunkel mit Rechenweg', skip: !_enabled, (tester) async {
     await tester.tap(await _start(tester, desktop, dark: true));
     await _wait(tester);
     await _shot(tester, 'desktop-dunkel');
