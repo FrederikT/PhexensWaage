@@ -432,6 +432,7 @@ class _TradeAppState extends State<TradeApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
     title: 'Phexens Waage',
     locale: const Locale('de'),
     supportedLocales: const [Locale('de')],

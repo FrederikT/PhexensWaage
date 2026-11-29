@@ -1,5 +1,5 @@
 name: phexens_waage
-description: Lokaler Handelsrechner mit synthetischem Beispielkatalog.
+description: Handelstool für Das Schwarze Auge (DSA 4.1) – Warenpreise, Handelswege und Feilschen in Aventurien.
 publish_to: none
 version: 1.0.0+1
 

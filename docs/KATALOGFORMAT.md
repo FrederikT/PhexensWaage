@@ -19,10 +19,11 @@ Diese Referenz beschreibt jedes Feld, das der Katalogimport versteht, und wie di
 7. [Gefahren](#gefahren)
 8. [Zölle und Abgaben](#zölle-und-abgaben)
 9. [Waren](#waren)
-10. [Preisregister](#preisregister)
-11. [So rechnet die App](#so-rechnet-die-app)
-12. [Fehlermeldungen beim Import](#fehlermeldungen-beim-import)
-13. [Einen Katalog mit einer KI erstellen](#einen-katalog-mit-einer-ki-erstellen)
+10. [Updates und ältere Pakete](#updates-und-ältere-pakete)
+11. [Preisregister](#preisregister)
+12. [So rechnet die App](#so-rechnet-die-app)
+13. [Fehlermeldungen beim Import](#fehlermeldungen-beim-import)
+14. [Einen Katalog mit einer KI erstellen](#einen-katalog-mit-einer-ki-erstellen)
 
 ## Grundregeln
 
@@ -373,7 +374,14 @@ Statt `status` ist auch `"available": true` oder `false` erlaubt (regulär bzw. 
 | Feld | Bedeutung |
 | --- | --- |
 | `offerMeasure` | Preis je Wirkungsgröße, zum Beispiel je Heilpunkt. Objekt mit `label` (Wirkungsgröße) und `purchaseUnit` (Kaufeinheit). Verlangt einen `listPrice`; in der App trägt man die gewünschte Wirkung ein. |
-| `weaponKind` | Aktiviert die Waffenanfertigung mit Verbesserungen, Material und Technik. Werte: `blade`, `restrictedBlade`, `melee`, `restrictedMelee`, `bow`, `crossbow`, `throwing`, `throwingKnife`. Die eingeschränkten Typen erlauben keine persönliche Nahkampfwaffe. |
+| `weaponKind` | Aktiviert die Waffenanfertigung mit Verbesserungen, Material und Technik nach WdS S. 185–189. Werte: `blade`, `restrictedBlade`, `melee`, `restrictedMelee`, `bow`, `crossbow`, `throwing`, `throwingKnife`. Die eingeschränkten Typen erlauben keine persönliche Nahkampfwaffe, Wurfmesser keine persönliche FK-Anpassung. Material und Schmiedetechnik gibt es nur für Klingenwaffen (`blade`, `restrictedBlade`). Ohne das Feld bleibt die gewöhnliche Ausführungswahl. Sonderanfertigungen bleiben im Warenkorb gespeichert und werden beim Marktwechsel neu berechnet. |
+
+## Updates und ältere Pakete
+
+- **Warenkorb und Favoriten** werden je Katalog und Markt gespeichert. Nach dem Import einer neuen Katalogversion markiert die App die bisherigen Beträge im Warenkorb zur Prüfung. Deshalb Waren-`id`s bei Updates nicht ändern.
+- **`localStock` mit `status: "market"`:** Ein kurzzeitig verwendeter Statuswert, der weiter gelesen wird. Neue Kataloge verwenden `"distributed"` mit `"marketOffer": true`.
+- **`preferredPrice`** fehlt in älteren Paketen und gilt dann als `false`; ein Streitpreis blockiert dort weiter die feste Rechnung.
+- **`dangerZones`** aus älteren Paketen behalten ihre Warnhinweise, auch ohne `dangerRule`. Ohne `dangerRule` zählt dabei auch die Ursprungszone.
 
 ## Preisregister
 
